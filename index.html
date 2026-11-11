@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosas Unidas de Colombia</title>
+  <meta name="description" content="Fundación Rosas Unidas de Colombia: mujeres y hombres emprendedores luchando por un nuevo Colombia. Conoce nuestros emprendimientos y dona.">
+  <meta name="theme-color" content="#a3144f">
+
+  <!-- Ícono de la página: guarda tu ícono como fotos/icono.png -->
+  <link rel="icon" type="image/png" href="fotos/icono.png">
+  <link rel="apple-touch-icon" href="fotos/icono.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo">
+        <img src="fotos/icono.png" alt="Logo Rosas Unidas de Colombia" class="logo__img" onerror="this.style.display='none'">
+        <span class="logo__text">Rosas Unidas <small>de Colombia</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link">Inicio</a></li>
+          <li><a href="#nosotros" class="nav__link">Nosotros</a></li>
+          <li><a href="#emprendimientos" class="nav__link">Emprendimientos</a></li>
+          <li><a href="#contacto" class="nav__link">Contacto</a></li>
+          <li class="nav__donate-mobile">
+            <button type="button" class="btn btn--gold js-donate">💗 Donar a Rosas Unidas</button>
+          </li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn btn--gold header__donate js-donate">💗 Donar a Rosas Unidas</button>
+
+      <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="hero__eyebrow">Fundación</p>
+        <h1 class="hero__title">Rosas Unidas <span>de Colombia</span></h1>
+        <p class="hero__lead">⚡ Lucharemos por un nuevo Colombia.</p>
+        <ul class="hero__tags">
+          <li>💪🏻❤️‍🔥 Mujeres y hombres emprendedores</li>
+          <li>🚀 Empoderamiento colombiano</li>
+        </ul>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--gold btn--lg js-donate">💗 Donar a Rosas Unidas</button>
+          <a href="#emprendimientos" class="btn btn--outline btn--lg">Ver emprendimientos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOSOTROS ===================== -->
+    <section class="section" id="nosotros">
+      <div class="container">
+        <h2 class="section__title">Nosotros</h2>
+        <p class="section__subtitle">Un movimiento de personas que se unen para salir adelante.</p>
+
+        <div class="about">
+          <div class="about__text">
+            <p>
+              <strong>Rosas Unidas de Colombia</strong> es una fundación que impulsa a mujeres y hombres
+              emprendedores, brindándoles visibilidad, apoyo y una comunidad que cree en su trabajo.
+            </p>
+            <p>
+              <!-- TODO: reemplaza este texto con la historia real de la fundación -->
+              Creemos en el empoderamiento colombiano: cuando una persona emprende, toda su familia y su
+              comunidad crecen con ella. Por eso trabajamos unidos para construir un nuevo Colombia.
+            </p>
+          </div>
+
+          <div class="about__cards">
+            <article class="card-mini">
+              <span class="card-mini__icon">⚡</span>
+              <h3>Misión</h3>
+              <p>Apoyar y dar a conocer los emprendimientos de nuestra comunidad.</p>
+            </article>
+            <article class="card-mini">
+              <span class="card-mini__icon">🚀</span>
+              <h3>Visión</h3>
+              <p>Un país con más oportunidades, donde emprender sea un camino posible para todos.</p>
+            </article>
+            <article class="card-mini">
+              <span class="card-mini__icon">❤️‍🔥</span>
+              <h3>Valores</h3>
+              <p>Unión, esfuerzo, solidaridad y orgullo colombiano.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EMPRENDIMIENTOS ===================== -->
+    <section class="section section--alt" id="emprendimientos">
+      <div class="container">
+        <h2 class="section__title">Emprendimientos</h2>
+        <p class="section__subtitle">Apoya a quienes están construyendo un nuevo Colombia. Escríbeles directo por WhatsApp.</p>
+
+        <!-- Las tarjetas se generan desde script/script.js (arreglo "emprendimientos") -->
+        <div class="grid" id="emprendimientos-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <h2 class="section__title">Contacto</h2>
+        <p class="section__subtitle">¿Quieres unirte, aportar o que tu emprendimiento aparezca aquí? Escríbenos.</p>
+
+        <div class="contact">
+          <a class="contact__item" href="https://www.instagram.com/movimiento.rosas.unidas" target="_blank" rel="noopener noreferrer">
+            <span class="contact__icon">📸</span>
+            <strong>Instagram</strong>
+            <span>@movimiento.rosas.unidas</span>
+          </a>
+          <button type="button" class="contact__item js-donate">
+            <span class="contact__icon">💗</span>
+            <strong>Donaciones</strong>
+            <span>Nequi 315 112 3003</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <h3>Rosas Unidas <small>de Colombia</small></h3>
+        <p>⚡ Lucharemos por un nuevo Colombia.</p>
+        <p>💪🏻❤️‍🔥 Mujeres y hombres emprendedores</p>
+        <p>🚀 Empoderamiento colombiano</p>
+      </div>
+
+      <div class="footer__social">
+        <a class="btn btn--instagram" href="https://www.instagram.com/movimiento.rosas.unidas" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Rosas Unidas">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+          @movimiento.rosas.unidas
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year"></span> Rosas Unidas de Colombia. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DONAR ===================== -->
+  <div class="modal" id="donate-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="donate-title">
+      <button type="button" class="modal__close" data-close aria-label="Cerrar">&times;</button>
+      <div class="modal__emoji">💗</div>
+      <h2 id="donate-title">Donar a Rosas Unidas</h2>
+      <p>Cada aporte ayuda a que más emprendedores colombianos salgan adelante. Transfiere por <strong>Nequi</strong> a este número:</p>
+
+      <div class="modal__number" id="nequi-number">315 112 3003</div>
+
+      <div class="modal__actions">
+        <button type="button" class="btn btn--primary" id="copy-number">📋 Copiar número</button>
+        <a class="btn btn--gold" id="open-nequi" href="https://www.nequi.com.co/" target="_blank" rel="noopener noreferrer">Abrir Nequi</a>
+      </div>
+
+      <ol class="modal__steps">
+        <li>Copia el número.</li>
+        <li>Abre tu app de Nequi y elige <em>“Enviar”</em>.</li>
+        <li>Pega el número, escribe el valor y confirma. ¡Gracias! 🌹</li>
+      </ol>
+      <p class="modal__toast" id="copy-toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="script/script.js"></script>
+</body>
+</html>
