@@ -7,37 +7,47 @@
    - whatsapp: número con código de país y sin espacios ni "+" (Colombia = 57...)
    - telefono: cómo quieres que se vea el número en la tarjeta
    - imagen:   ruta de una foto dentro de /fotos (déjala vacía "" para usar el emoji)
+   - pagina:   página con más información (ej: "postres.html"). El botón "Ver más"
+               siempre se muestra; si lo dejas vacío lleva a la sección Contacto.
+   - ciudad:   ciudad del emprendimiento. Los botones de filtro se crean solos
+               a partir de las ciudades que escribas aquí (escríbela igual en todos).
 */
 const emprendimientos = [
   {
     nombre: "Cubrelechos y Sábanas",
+    ciudad: "Bogotá",
     emprendedor: "Nombre del emprendedor/a",
     descripcion: "Cubrelechos, sábanas y ropa de cama hechos con cariño y calidad colombiana.",
     emoji: "🛏️",
-    imagen: "",
+    imagen: "fotos/foto01.jpg",
     telefono: "300 000 0000",
     whatsapp: "573000000000",
-    mensaje: "Hola, vi su emprendimiento en Rosas Unidas de Colombia y quiero más información."
+    mensaje: "Hola, vi su emprendimiento en Rosas Unidas de Colombia y quiero más información.",
+    pagina: "emprendimiento.html"
   },
   {
     nombre: "Productos Orgánicos",
+    ciudad: "Medellín",
     emprendedor: "Nombre del emprendedor/a",
     descripcion: "Productos naturales y orgánicos directo del campo colombiano a tu mesa.",
     emoji: "🌿",
-    imagen: "",
+    imagen: "fotos/foto02.jpg",
     telefono: "300 000 0000",
     whatsapp: "573000000000",
-    mensaje: "Hola, vi su emprendimiento en Rosas Unidas de Colombia y quiero más información."
+    mensaje: "Hola, vi su emprendimiento en Rosas Unidas de Colombia y quiero más información.",
+    pagina: "emprendimiento.html"
   },
   {
     nombre: "Postres Artesanales",
+    ciudad: "Cali",
     emprendedor: "Nombre del emprendedor/a",
     descripcion: "Postres artesanales para cada celebración, preparados al momento.",
     emoji: "🍰",
-    imagen: "",
+    imagen: "fotos/foto03.jpg",
     telefono: "300 000 0000",
     whatsapp: "573000000000",
-    mensaje: "Hola, vi su emprendimiento en Rosas Unidas de Colombia y quiero más información."
+    mensaje: "Hola, vi su emprendimiento en Rosas Unidas de Colombia y quiero más información.",
+    pagina: "emprendimiento.html"
   }
 ];
 
@@ -48,11 +58,43 @@ function esc(texto) {
   return d.innerHTML;
 }
 
+const TODAS = "Todas";
+let ciudadActiva = TODAS;
+
+/* Crea los botones de ciudad a partir de los datos */
+function renderFiltros() {
+  const cont = document.getElementById("ciudad-filtros");
+  if (!cont) return;
+
+  const ciudades = [...new Set(emprendimientos.map(e => e.ciudad).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "es"));
+
+  // Con una sola ciudad no hace falta filtrar
+  if (ciudades.length < 2) { cont.hidden = true; return; }
+  cont.hidden = false;
+
+  cont.innerHTML = [TODAS, ...ciudades].map(c => `
+    <button type="button" class="filter${c === ciudadActiva ? " active" : ""}"
+            data-ciudad="${esc(c)}" aria-pressed="${c === ciudadActiva}">
+      ${c === TODAS ? "🌹 " : "📍 "}${esc(c)}
+    </button>`).join("");
+
+  cont.querySelectorAll(".filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ciudadActiva = btn.dataset.ciudad;
+      renderFiltros();
+      renderEmprendimientos();
+    });
+  });
+}
+
 function renderEmprendimientos() {
   const grid = document.getElementById("emprendimientos-grid");
   if (!grid) return;
 
-  grid.innerHTML = emprendimientos.map(e => {
+  const visibles = emprendimientos.filter(e => ciudadActiva === TODAS || e.ciudad === ciudadActiva);
+
+  grid.innerHTML = visibles.map(e => {
     const link = `https://wa.me/${encodeURIComponent(e.whatsapp)}?text=${encodeURIComponent(e.mensaje)}`;
     const media = e.imagen
       ? `<img src="${esc(e.imagen)}" alt="${esc(e.nombre)}" loading="lazy">`
@@ -62,10 +104,12 @@ function renderEmprendimientos() {
       <article class="card">
         <div class="card__img">${media}</div>
         <div class="card__body">
+          ${e.ciudad ? `<span class="card__city">📍 ${esc(e.ciudad)}</span>` : ""}
           <h3 class="card__title">${esc(e.nombre)}</h3>
           <p class="card__owner">${esc(e.emprendedor)}</p>
           <p class="card__desc">${esc(e.descripcion)}</p>
           <p class="card__phone">📞 ${esc(e.telefono)}</p>
+          <a class="btn btn--primary" href="${esc(e.pagina || "#contacto")}">Ver más</a>
           <a class="btn btn--whatsapp" href="${link}" target="_blank" rel="noopener noreferrer">
             Escribir por WhatsApp
           </a>
@@ -165,6 +209,7 @@ function initDonate() {
 
 /* ---------- INICIO ---------- */
 document.addEventListener("DOMContentLoaded", () => {
+  renderFiltros();
   renderEmprendimientos();
   initMenu();
   initScrollSpy();

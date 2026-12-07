@@ -1,8 +1,6 @@
 Coloca aquí tus imágenes:
 
-- icono.png  -> el ícono / logo de la página (pestaña del navegador y header)
-- hero.jpg   -> la imagen de fondo del hero (portada). Recomendado: 1920x1080 o más.
-- Fotos de cada emprendimiento (opcional). Luego indica su ruta en script/script.js,
-  por ejemplo: imagen: "fotos/postres.jpg"
-
-Si no pones hero.jpg se muestra un degradado rosa de respaldo.
+- icono.png        -> el ícono / logo (pestaña del navegador y header)
+- hero-rosas.png   -> foto del hero (ya incluida)
+- Fotos de cada emprendimiento: copia tus archivos a esta carpeta y escribe su
+  ruta en script/script.js, por ejemplo: imagen: "fotos/postres.jpg"
